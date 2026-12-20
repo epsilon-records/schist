@@ -1,4 +1,4 @@
-// Factory presets. Each preset is a small function that sets up bands on top of the engine defaults. License: MITNC-1.0.
+// Factory presets. Each preset is a small function that sets up bands on top of the engine defaults. License: MIT.
 // Engine defaults: no bands (the plugin passes audio through untouched), dynamic phase, mix 100%.
 #pragma once
 #include "SchistEngine.hpp"

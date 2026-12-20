@@ -5,7 +5,7 @@
 // Linkwitz-Riley crossovers with allpass phase compensation, overlap-save FFT convolution with
 // window-designed zero-phase FIR band filters, RMS level detection with soft-knee gain computers,
 // windowed-sinc halfband oversampling. No third-party product code, assets or disassembly were used.
-// License: MITNC-1.0 (see LICENSE).
+// License: MIT (see LICENSE).
 
 #pragma once
 #include <atomic>

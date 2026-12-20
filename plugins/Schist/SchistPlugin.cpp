@@ -1,4 +1,4 @@
-// Schist — plugin entry point. License: MITNC-1.0.
+// Schist — plugin entry point. License: MIT.
 #include "SchistPlugin.hpp"
 
 START_NAMESPACE_DISTRHO
