@@ -1,4 +1,4 @@
-// Schist — hover tips and the in-plugin help pages. License: MIT.
+// Schist — hover tips and the in-plugin help pages. License: MITNC-1.0.
 #pragma once
 #include "ParamDefs.hpp"
 

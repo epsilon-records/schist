@@ -1,4 +1,4 @@
-// Schist — custom vector UI (DPF/NanoVG). Original design. License: MIT.
+// Schist — custom vector UI (DPF/NanoVG). Original design. License: MITNC-1.0.
 #include "DistrhoUI.hpp"
 #include "SchistPlugin.hpp"
 #include "UserPresets.hpp"
