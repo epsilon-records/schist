@@ -345,13 +345,16 @@ public:
     int activeOs() const { return os; }
 
     // ---------------------------------------------------------------- render
+    // a NaN or infinite sample would stay in the filters, delays and followers for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, const float* scL, const float* scR, float* outL, float* outR, uint32_t n) {
         const bool haveSc = scL && scR;
         for (uint32_t i = 0; i < n; ++i) {
             if (--ctl <= 0) { ctl = kCtl; control(); }
             // history: main input and sidechain, read back with the delays below
-            hist[0][hp] = inL[i]; hist[1][hp] = inR[i]; hist[2][hp] = haveSc ? scL[i] : 0.f; hist[3][hp] = haveSc ? scR[i] : 0.f;
-            for (int c = 0; c < 2; ++c) meterIn[c] = std::max(std::fabs(c ? inR[i] : inL[i]), meterIn[c] * meterDecay);
+            hist[0][hp] = cleanIn(inL[i]); hist[1][hp] = cleanIn(inR[i]); hist[2][hp] = haveSc ? cleanIn(scL[i]) : 0.f; hist[3][hp] = haveSc ? cleanIn(scR[i]) : 0.f;
+            for (int c = 0; c < 2; ++c) meterIn[c] = std::max(std::fabs(c ? cleanIn(inR[i]) : cleanIn(inL[i])), meterIn[c] * meterDecay);
 
             detect();
             if (--coefCount <= 0) { coefCount = kCoef; if (mode == kDynamicPhase) updateShelves(); }
@@ -382,7 +385,7 @@ public:
                 meterOut[c] = std::max(std::fabs(v), meterOut[c] * meterDecay);
             }
             const uint32_t w = anaWrite.load() % kAna;
-            anaIn[w] = 0.5f * (inL[i] + inR[i]); anaOut[w] = 0.5f * (outL[i] + outR[i]); anaWrite.store(anaWrite.load() + 1);
+            anaIn[w] = 0.5f * (cleanIn(inL[i]) + cleanIn(inR[i])); anaOut[w] = 0.5f * (outL[i] + outR[i]); anaWrite.store(anaWrite.load() + 1);
             hp = (hp + 1) & histMask;
             if (fadeState == 1) { fadeGain -= 1.f / 96.f; if (fadeGain <= 0) { configure(); fadeGain = 0; fadeState = 2; } }
             else if (fadeState == 2) { fadeGain += 1.f / 96.f; if (fadeGain >= 1) { fadeGain = 1; fadeState = 0; } }
